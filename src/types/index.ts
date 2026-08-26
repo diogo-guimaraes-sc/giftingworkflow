@@ -86,6 +86,14 @@ export interface Contact {
   flavorText?: string;
   artDirection?: string;
   copyStatus?: 'New copy needed' | 'New copy done' | null;
+  // Card mechanics fields
+  manaCost?: string;
+  colorIdentity?: string;
+  creatureType?: string;
+  rarity?: string;
+  power?: string;
+  toughness?: string;
+  rulesText?: string;
   // Fulfillment details
   latestTrackingNumber?: string;
   latestShipDate?: string;

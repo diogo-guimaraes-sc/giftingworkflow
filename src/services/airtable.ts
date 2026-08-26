@@ -92,6 +92,13 @@ const transformAirtableContact = (record: any): Contact => {
     subheadline: fields["Subheadline Text"] || "",
     flavorText: fields["Flavor Text"] || "",
     artDirection: fields["Art Direction"] || "",
+    manaCost: fields["Mana Cost"] || "",
+    colorIdentity: fields["Color Identity"] || "",
+    creatureType: fields["Creature Type"] || "",
+    rarity: fields["Rarity"] || "",
+    power: fields["Power"] || "",
+    toughness: fields["Toughness"] || "",
+    rulesText: fields["Rules Text"] || "",
     copyStatus: fields["Copy Status"] || undefined,
     round1Draft: fields["Round 1 Draft"] || [],
     round1DraftFeedback: fields["Round 1 Draft Feedback"] || "",
@@ -426,6 +433,20 @@ export class AirtableService {
         createFields["Subheadline Text"] = contactData.subheadline;
       if (contactData.flavorText)
         createFields["Flavor Text"] = contactData.flavorText;
+      if (contactData.manaCost)
+        createFields["Mana Cost"] = contactData.manaCost;
+      if (contactData.colorIdentity)
+        createFields["Color Identity"] = contactData.colorIdentity;
+      if (contactData.creatureType)
+        createFields["Creature Type"] = contactData.creatureType;
+      if (contactData.rarity)
+        createFields["Rarity"] = contactData.rarity;
+      if (contactData.power)
+        createFields["Power"] = contactData.power;
+      if (contactData.toughness)
+        createFields["Toughness"] = contactData.toughness;
+      if (contactData.rulesText)
+        createFields["Rules Text"] = contactData.rulesText;
       if (contactData.copyStatus)
         createFields["Copy Status"] = contactData.copyStatus;
       if (contactData.copyTitle3)
@@ -554,6 +575,20 @@ export class AirtableService {
         updateFields["Subheadline Text"] = updates.subheadline;
       if (updates.flavorText !== undefined)
         updateFields["Flavor Text"] = updates.flavorText;
+      if (updates.manaCost !== undefined)
+        updateFields["Mana Cost"] = updates.manaCost;
+      if (updates.colorIdentity !== undefined)
+        updateFields["Color Identity"] = updates.colorIdentity;
+      if (updates.creatureType !== undefined)
+        updateFields["Creature Type"] = updates.creatureType;
+      if (updates.rarity !== undefined)
+        updateFields["Rarity"] = updates.rarity;
+      if (updates.power !== undefined)
+        updateFields["Power"] = updates.power;
+      if (updates.toughness !== undefined)
+        updateFields["Toughness"] = updates.toughness;
+      if (updates.rulesText !== undefined)
+        updateFields["Rules Text"] = updates.rulesText;
       if (updates.copyStatus !== undefined)
         updateFields["Copy Status"] = updates.copyStatus;
       if (updates.copyTitle3 !== undefined)

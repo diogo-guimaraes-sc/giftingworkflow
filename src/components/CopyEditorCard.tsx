@@ -16,7 +16,14 @@ const CopyEditorCard: React.FC<CopyEditorCardProps> = ({ contact, onUpdate, onRe
     headline: contact.headline || '',
     subheadline: contact.subheadline || '',
     flavorText: contact.flavorText || '',
-    artDirection: contact.artDirection || ''
+    artDirection: contact.artDirection || '',
+    manaCost: contact.manaCost || '',
+    colorIdentity: contact.colorIdentity || '',
+    creatureType: contact.creatureType || '',
+    rarity: contact.rarity || '',
+    power: contact.power || '',
+    toughness: contact.toughness || '',
+    rulesText: contact.rulesText || ''
   });
   const [isSaving, setIsSaving] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
@@ -27,7 +34,14 @@ const CopyEditorCard: React.FC<CopyEditorCardProps> = ({ contact, onUpdate, onRe
       headline: contact.headline || '',
       subheadline: contact.subheadline || '',
       flavorText: contact.flavorText || '',
-      artDirection: contact.artDirection || ''
+      artDirection: contact.artDirection || '',
+      manaCost: contact.manaCost || '',
+      colorIdentity: contact.colorIdentity || '',
+      creatureType: contact.creatureType || '',
+      rarity: contact.rarity || '',
+      power: contact.power || '',
+      toughness: contact.toughness || '',
+      rulesText: contact.rulesText || ''
     });
     setHasChanges(false);
   }, [contact]);
@@ -111,6 +125,79 @@ const CopyEditorCard: React.FC<CopyEditorCardProps> = ({ contact, onUpdate, onRe
               onChange={(e) => handleChange('subheadline', e.target.value)}
               className="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
               placeholder="Enter subheadline..."
+            />
+          </div>
+          {/* Mechanics */}
+          <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800">
+            <div>
+              <label className="block text-xs font-medium text-slate-500 mb-1">Mana Cost</label>
+              <input
+                type="text"
+                value={formData.manaCost}
+                onChange={(e) => handleChange('manaCost', e.target.value)}
+                className="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
+                placeholder="e.g. {2}{W}{U}"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-500 mb-1">Color Identity</label>
+              <input
+                type="text"
+                value={formData.colorIdentity}
+                onChange={(e) => handleChange('colorIdentity', e.target.value)}
+                className="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
+                placeholder="e.g. Azorius (W/U)"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-500 mb-1">Creature Type</label>
+              <input
+                type="text"
+                value={formData.creatureType}
+                onChange={(e) => handleChange('creatureType', e.target.value)}
+                className="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
+                placeholder="e.g. Legendary Creature — Human Advisor"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-500 mb-1">Rarity</label>
+              <input
+                type="text"
+                value={formData.rarity}
+                onChange={(e) => handleChange('rarity', e.target.value)}
+                className="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
+                placeholder="e.g. Mythic"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-500 mb-1">Power</label>
+              <input
+                type="text"
+                value={formData.power}
+                onChange={(e) => handleChange('power', e.target.value)}
+                className="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
+                placeholder="e.g. 5"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-500 mb-1">Toughness</label>
+              <input
+                type="text"
+                value={formData.toughness}
+                onChange={(e) => handleChange('toughness', e.target.value)}
+                className="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
+                placeholder="e.g. 4"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-slate-500 mb-1">Rules Text</label>
+            <textarea
+              value={formData.rulesText}
+              onChange={(e) => handleChange('rulesText', e.target.value)}
+              rows={4}
+              className="w-full bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
+              placeholder="Keywords, then each ability on its own line..."
             />
           </div>
           <div>
