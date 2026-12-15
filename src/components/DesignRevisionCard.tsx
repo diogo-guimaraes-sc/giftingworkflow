@@ -279,6 +279,12 @@ const DesignRevisionCard: React.FC<DesignRevisionCardProps> = ({
                    {contact.character && <div><span className="text-slate-500 text-xs uppercase mr-2">Character:</span> <span className="text-slate-300">{contact.character}</span></div>}
                    {contact.headline && <div><span className="text-slate-500 text-xs uppercase mr-2">Headline:</span> <span className="text-slate-300">{contact.headline}</span></div>}
                    {contact.subheadline && <div><span className="text-slate-500 text-xs uppercase mr-2">Subhead:</span> <span className="text-slate-300">{contact.subheadline}</span></div>}
+                   {contact.manaCost && <div><span className="text-slate-500 text-xs uppercase mr-2">Mana Cost:</span> <span className="text-slate-300">{contact.manaCost}</span></div>}
+                   {contact.colorIdentity && <div><span className="text-slate-500 text-xs uppercase mr-2">Color Identity:</span> <span className="text-slate-300">{contact.colorIdentity}</span></div>}
+                   {contact.creatureType && <div><span className="text-slate-500 text-xs uppercase mr-2">Creature Type:</span> <span className="text-slate-300">{contact.creatureType}</span></div>}
+                   {contact.rarity && <div><span className="text-slate-500 text-xs uppercase mr-2">Rarity:</span> <span className="text-slate-300">{contact.rarity}</span></div>}
+                   {(contact.power || contact.toughness) && <div><span className="text-slate-500 text-xs uppercase mr-2">P/T:</span> <span className="text-slate-300">{contact.power || '?'}/{contact.toughness || '?'}</span></div>}
+                   {contact.rulesText && <div><span className="text-slate-500 text-xs uppercase mr-2">Rules Text:</span> <span className="text-slate-300 whitespace-pre-wrap">{contact.rulesText}</span></div>}
                    {contact.flavorText && <div><span className="text-slate-500 text-xs uppercase mr-2">Flavor:</span> <span className="text-slate-300">{contact.flavorText}</span></div>}
                    {contact.artDirection && <div><span className="text-slate-500 text-xs uppercase mr-2">Art Direction:</span> <span className="text-slate-300">{contact.artDirection}</span></div>}
                 </div>

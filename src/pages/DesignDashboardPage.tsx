@@ -281,7 +281,7 @@ const DesignDashboardPage: React.FC = () => {
               </div>
             )}
 
-            {(c.character || c.headline || c.subheadline || c.flavorText || c.artDirection) && (
+            {(c.character || c.headline || c.subheadline || c.flavorText || c.artDirection || c.manaCost || c.colorIdentity || c.creatureType || c.rarity || c.power || c.toughness || c.rulesText) && (
               <div className="mt-3 border-t border-slate-800 pt-3 space-y-2">
                  {c.character && (
                    <div>
@@ -299,6 +299,29 @@ const DesignDashboardPage: React.FC = () => {
                    <div>
                      <div className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Subheadline</div>
                      <div className="text-sm text-slate-300">{c.subheadline}</div>
+                   </div>
+                 )}
+                 {(c.manaCost || c.colorIdentity || c.creatureType || c.rarity || c.power || c.toughness) && (
+                   <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                     {([
+                       ['Mana Cost', c.manaCost],
+                       ['Color Identity', c.colorIdentity],
+                       ['Creature Type', c.creatureType],
+                       ['Rarity', c.rarity],
+                       ['Power', c.power],
+                       ['Toughness', c.toughness],
+                     ] as const).filter(([, value]) => value).map(([label, value]) => (
+                       <div key={label}>
+                         <div className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">{label}</div>
+                         <div className="text-sm text-slate-200">{value}</div>
+                       </div>
+                     ))}
+                   </div>
+                 )}
+                 {c.rulesText && (
+                   <div>
+                     <div className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Rules Text</div>
+                     <div className="text-sm text-slate-200 whitespace-pre-wrap">{c.rulesText}</div>
                    </div>
                  )}
                  {c.flavorText && (
