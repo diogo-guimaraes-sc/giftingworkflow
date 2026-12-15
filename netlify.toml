@@ -1,0 +1,15 @@
+# Build settings were only in the Netlify UI before; kept the same values here.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+# Dashboard links carry a private key: never send the page URL to other sites.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"

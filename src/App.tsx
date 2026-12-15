@@ -6,10 +6,12 @@ import ProjectFunnelPage from './pages/ProjectFunnelPage';
 import ReviewerDashboardPage from './pages/ReviewerDashboardPage';
 import DesignDashboardPage from './pages/DesignDashboardPage';
 import PrintShipDashboardPage from './pages/PrintShipDashboardPage';
+import AccessGate from './components/AccessGate';
 
 function App() {
   return (
     <Router>
+      <AccessGate>
       <Routes>
         {/* Reviewer dashboard lives outside of Layout to use its own dark UI */}
         <Route path="/dashboard/fulfill" element={<PrintShipDashboardPage />} />
@@ -24,6 +26,7 @@ function App() {
           <Route path="project/:projectId" element={<ProjectFunnelPage />} />
         </Route>
       </Routes>
+      </AccessGate>
     </Router>
   );
 }
